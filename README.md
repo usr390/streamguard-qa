@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StreamGuard QA
 
-## Getting Started
+StreamGuard QA is a video streaming QA test harness built with Next.js, React, TypeScript, Tailwind CSS, HLS.js, and Playwright. It demonstrates practical playback testing workflows for HLS streams without becoming a video upload or streaming platform.
 
-First, run the development server:
+## Why This Project Matters
+
+Video streaming QA depends on more than checking whether a player appears on screen. StreamGuard QA focuses on behaviors a QA Engineer would validate during playback testing: startup, play and pause, seeking, buffering, stream errors, player state, and event logging.
+
+## Tech Stack
+
+- Next.js App Router
+- React and TypeScript
+- Tailwind CSS
+- HLS.js
+- Playwright
+
+## Features
+
+- Select from predefined public HLS test streams
+- Load a stream into a standard video element
+- Play, pause, and seek forward by 10 or 30 seconds
+- Track playback state, startup time, buffering, current time, duration, and quality
+- Display video and HLS.js errors without crashing the app
+- Record recent playback and HLS events in an event log
+- Run Playwright tests against stable test selectors
+
+## Running Locally
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Running Playwright Tests
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Install Playwright browsers if this is your first test run:
 
-## Learn More
+```bash
+npx playwright install
+```
 
-To learn more about Next.js, take a look at the following resources:
+Run the end-to-end suite:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run test:e2e
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Key Metrics Tracked
 
-## Deploy on Vercel
+- Playback state: idle, loading, playing, paused, buffering, ended, or error
+- Startup time from load or play request to first playing event
+- Buffer event count
+- Total buffering duration
+- Current playback time and video duration
+- Current quality from HLS level data when available
+- Latest player or HLS error
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Future Improvements
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Paste a custom HLS URL
+- Network throttling test mode
+- Export metrics as JSON
+- Visual regression snapshots
+- Test report page
+- Multiple browser testing
+- DASH stream support
+- GitHub Actions CI test run
+- Mock stream failure scenarios
+- Player comparison mode
